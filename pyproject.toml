@@ -1,0 +1,23 @@
+[project]
+name = "secret-scan"
+version = "1.0.0"
+description = "Sensitive information detection tool with pre-commit hook support"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.100",
+    "uvicorn>=0.20",
+    "spacy>=3.7",
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+secret-scan = "secret_scan:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*", "secret_scan*"]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"

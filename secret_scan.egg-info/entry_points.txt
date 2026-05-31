@@ -1,0 +1,2 @@
+[console_scripts]
+secret-scan = secret_scan:main

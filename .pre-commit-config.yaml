@@ -1,0 +1,18 @@
+repos:
+  - repo: local
+    hooks:
+      - id: secret-scan
+        name: Secret Scan
+        description: Scan staged changes for sensitive information
+        entry: secret-scan --precommit
+        language: system
+        types: [text]
+        pass_filenames: false
+        always_run: true
+        stages: [commit]
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: detect-aws-credentials
+      - id: detect-private-key
